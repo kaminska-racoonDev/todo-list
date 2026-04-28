@@ -1,0 +1,38 @@
+.page-headers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+body {
+    padding-top: 25px;
+}
+
+.time-group {
+    display: flex;
+    gap: 20px;
+    font-weight: 700;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.deadline {
+    color: rgb(116, 33, 66);
+}
+
+.list-item-footer {
+    display: flex;
+    gap: 40px;
+}
+
+.task-links {
+    gap: 20px;
+}
+
+.list-item-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

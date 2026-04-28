@@ -1,10 +1,52 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Todo List</h1>
-<p>todo works ":/"</p>
-<!-- <ul class="list-group">
-    {% }
-    <li class="list-group-item"></li>
-</ul> -->
+<div class="page-headers">
+    <h1>TODO list</h1>
+    <a href="{% url 'todo:task-create' %}" class="btn btn-primary">Create</a>
+</div>
+<ul class="list-group">
+    {% for task in object_list %}
+        <li class="list-group-item">
+            <div class="list-item-heading">
+                <h2>{{ task.content }} 
+                    <span
+                    class="{% if task.status %}text-success{% else %}text-danger{% endif %}"
+                    >
+                        {{ task.status|yesno:"Done,Not done" }}
+                    </span>
+                </h2>
+                <a href="{% url 'todo:task-toggle' task.pk %}"
+                class="btn {% if task.status %}btn-danger{% else %}btn-success{% endif %}">
+                    
+                    {% if task.status %}
+                        Undo
+                    {% else %}
+                        Complete
+                    {% endif %}
+
+                </a>
+            </div>
+            <div class="time-group">
+                <p>Created: {{ task.created_at }}</p>
+                {% if task.deadline %}
+                    <p class="deadline">Deadline: {{ task.deadline }}</p>
+                {% endif %}
+            </div>
+            <div class="list-item-footer">
+                <p>Tags:
+                    {% for tag in task.tags.all %}
+                        {{ tag.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <span class="task-links">
+                    <a href="{% url 'todo:task-update' task.pk %}" class="link">Update</a>
+                    <a href="{% url 'todo:task-delete' task.pk %}" class="link">Delete</a>
+                </span>
+            </div>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No tasks yet!</li>
+    {% endfor %}
+</ul>
 {% endblock %}
