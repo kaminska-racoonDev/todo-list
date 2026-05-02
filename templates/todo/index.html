@@ -16,16 +16,19 @@
                         {{ task.status|yesno:"Done,Not done" }}
                     </span>
                 </h2>
-                <a href="{% url 'todo:task-toggle' task.pk %}"
-                class="btn {% if task.status %}btn-danger{% else %}btn-success{% endif %}">
-                    
-                    {% if task.status %}
-                        Undo
-                    {% else %}
-                        Complete
-                    {% endif %}
+                <form action="{% url 'todo:task-toggle' task.pk %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="btn {% if task.status %}btn-danger{% else %}btn-success{% endif %}">
+                        
+                        {% if task.status %}
+                            Undo
+                        {% else %}
+                            Complete
+                        {% endif %}
 
-                </a>
+                    </button>
+                </form>
             </div>
             <div class="time-group">
                 <p>Created: {{ task.created_at }}</p>

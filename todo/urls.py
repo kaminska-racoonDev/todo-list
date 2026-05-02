@@ -8,56 +8,56 @@ from todo.views import (
     TaskCreateView,
     TaskUpdateView,
     TaskDeleteView,
-    toggle_task_status,
+    ToggleTaskStatusView,
 )
 
 
 urlpatterns = [
     path(
-        "", 
-        TaskListView.as_view(), 
-        name="index"
+        '',
+        TaskListView.as_view(),
+        name='index'
     ),
     path(
-        "tasks/create/",
+        'tasks/create/',
         TaskCreateView.as_view(),
-        name="task-create"
+        name='task-create'
     ),
     path(
-        "tasks/<int:pk>/update/",
+        'tasks/<int:pk>/update/',
         TaskUpdateView.as_view(),
-        name="task-update"
+        name='task-update'
     ),
     path(
-        "tasks/<int:pk>/delete/",
+        'tasks/<int:pk>/delete/',
         TaskDeleteView.as_view(),
-        name="task-delete"
+        name='task-delete'
     ),
     path(
-        "tags/",
+        'tags/',
         TagsListView.as_view(),
-        name="tags-list"
+        name='tags-list'
     ),
     path(
-        "tags/create/",
+        'tags/create/',
         TagCreateView.as_view(),
-        name="tag-create"
+        name='tag-create'
     ),
     path(
-        "tags/<int:pk>/update/",
+        'tags/<int:pk>/update/',
         TagUpdateView.as_view(),
-        name="tag-update"
+        name='tag-update'
     ),
     path(
-        "tags/<int:pk>/delete/",
+        'tags/<int:pk>/delete/',
         TagDeleteView.as_view(),
-        name="tag-delete"
+        name='tag-delete'
     ),
     path(
-        "task/<int:pk>/toggle/",
-        toggle_task_status,
-        name="task-toggle"
+        'task/<int:pk>/toggle/',
+        ToggleTaskStatusView.as_view(),
+        name='task-toggle'
     ),
 ]
 
-app_name = "todo"
+app_name = 'todo'
